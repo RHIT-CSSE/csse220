@@ -13,3 +13,6 @@ workspace.xml
 # Keep that macOS nonsense outta here!
 .DS_Store
 
+# Script-generated temp files
+Administration/.jar-cache/
+
