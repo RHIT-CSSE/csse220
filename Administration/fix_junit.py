@@ -4,14 +4,17 @@ Make IntelliJ projects self-contained with respect to JUnit.
 
 For every .iml file under the given root that references JUnit (or every .iml
 with --all), this script:
-  1. copies the JUnit jars into <project>/lib/
+  1. keeps ONE shared copy of the JUnit jars in <root>/lib/
   2. writes <project>/.idea/libraries/<LibName>.xml (a PROJECT-level library
-     pointing at $PROJECT_DIR$/lib/...)
+     pointing at the shared jars with a relative path, e.g.
+     $PROJECT_DIR$/../../lib/junit-4.13.2.jar)
   3. rewrites the .iml so its only JUnit dependency is that project library,
      replacing application-level references (level="application") and
      module-libraries that point at $MAVEN_REPOSITORY$.
 
-The script is idempotent. Use --dry-run first.
+Projects must stay inside the repo (they are only distributed via a full clone).
+Pass the repo root as <root>. Stale per-project copies of the jars made by earlier
+versions of this script are deleted. The script is idempotent. Use --dry-run first.
 
 Examples:
   python3 Administration/fix_junit.py --dry-run .
@@ -102,9 +105,9 @@ def rewrite_iml(text, lib_name):
     return stripped[:idx] + new_entry + stripped[idx:]
 
 
-def library_xml(lib_name, jars, nl):
+def library_xml(lib_name, jars, rel_lib, nl):
     roots = "".join(
-        f'      <root url="jar://$PROJECT_DIR$/lib/{j}!/" />{nl}' for j in jars
+        f'      <root url="jar://$PROJECT_DIR$/{rel_lib}/{j}!/" />{nl}' for j in jars
     )
     return (
         f'<component name="libraryTable">{nl}'
@@ -127,7 +130,7 @@ def find_imls(root):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("root", help="directory to search for .iml files")
+    ap.add_argument("root", help="repo root: searched for .iml files; shared jars go in <root>/lib")
     ap.add_argument("--junit", choices=PROFILES, default="4", help="JUnit major version (default 4)")
     ap.add_argument("--all", action="store_true", help="also add JUnit to .iml files that do not reference it")
     ap.add_argument("--dry-run", action="store_true", help="report what would change; write nothing")
@@ -139,6 +142,12 @@ def main():
 
     jar_paths = [fetch_jar(g, a, v, cache) for g, a, v in prof["jars"]]
     jar_names = [os.path.basename(p) for p in jar_paths]
+    root = os.path.abspath(args.root)
+    shared_lib = os.path.join(root, "lib")
+    if not args.dry_run:
+        os.makedirs(shared_lib, exist_ok=True)
+        for p in jar_paths:
+            shutil.copy2(p, os.path.join(shared_lib, os.path.basename(p)))
 
     changed = skipped = 0
     for iml in sorted(find_imls(args.root)):
@@ -154,15 +163,21 @@ def main():
             changed += 1
             continue
 
-        libdir = os.path.join(proj, "lib")
-        os.makedirs(libdir, exist_ok=True)
-        for p in jar_paths:
-            shutil.copy2(p, os.path.join(libdir, os.path.basename(p)))
+        # Remove stale per-project jar copies (only the jars this script manages).
+        old_lib = os.path.join(proj, "lib")
+        for j in jar_names:
+            old = os.path.join(old_lib, j)
+            if os.path.isfile(old):
+                os.remove(old)
+        if os.path.isdir(old_lib) and not os.listdir(old_lib):
+            os.rmdir(old_lib)
+
+        rel_lib = os.path.relpath(shared_lib, proj).replace(os.sep, "/")
 
         libxml_dir = os.path.join(proj, ".idea", "libraries")
         os.makedirs(libxml_dir, exist_ok=True)
         with open(os.path.join(libxml_dir, f"{lib_name}.xml"), "w", newline="", encoding="utf-8") as fh:
-            fh.write(library_xml(lib_name, jar_names, nl))
+            fh.write(library_xml(lib_name, jar_names, rel_lib, nl))
 
         # Idempotent: strip any previous entry, then add the project-level one.
         with open(iml, "w", newline="", encoding="utf-8") as fh:
