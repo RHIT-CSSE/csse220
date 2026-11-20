@@ -107,7 +107,7 @@ public class HWMaps {
      * assuming that the caller will make sure that only one city experiences a temperature drop
      * <p>
      * example 1:
-     * input recordedTemps = [90, 100, 81, 99]
+     * input recordedTemps = [90, 100, 91, 99]
      * input cityNames = ["Seattle", "LA", "Seattle", "LA"]
      * return value = "LA", because 100 to 99 was a drop.
      * <p>
@@ -135,7 +135,6 @@ public class HWMaps {
      * timesOccur({1,2,3},     {1,2,3,8,1,2,3,9,2}) return 2
      * timesOccur({1,2,3,4,5}, {2,1,2,3,4,5,7}) returns 1
      * <p>
-     * Requires: arrays, nested for loops
      */
     public static int timesOccur(int[] shorter, int[] longer) {
         throw new UnsupportedOperationException("TODO: Remove this line and implement this method.");
