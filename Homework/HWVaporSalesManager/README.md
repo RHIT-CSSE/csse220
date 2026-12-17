@@ -1,9 +1,12 @@
 # HWVaporSalesManager - Implementing Design Problem 2
 
 ## Overview
-In this assignment, you will implement the sales manager for Vapor video games (Design Problem 2). This is a _Pair Programming_ assignment: you will work in a team of two, alternating Navigator and Driver roles so that each person has each role at least twice. Why? Because you will be working on a multi-week team project at the end of this quarter. Now is a good time to start building teamwork skills and looking for possible final project teammates. 
+In this assignment, you will implement the sales manager for Vapor video games (Design Problem 2). This is a _Pair Programming_ assignment: you will work in a team of two, alternating Navigator and Driver roles so that each person has each role at least twice. Why can't you just fly solo? Because you will be working on a multi-week team project at the end of this quarter. Now is a good time to start building teamwork skills and looking for possible final project teammates. 
 
-There is a _Manual Part_, which you must complete without external resources beyond the Java API Docs and CSSE 220 course materials. Then, there is a _GenAI Part_, in which you will use a GenAI tool to add some features and write a brief report on the experience. 
+There is a _Manual Part_, which you must complete without external resources beyond the Java API Docs and CSSE 220 course materials. Then, there is a _GenAI Part_, in which you will use a GenAI tool to add some features and write a brief report on the experience. We split the assignment this way so that you first get practice reading and implementing a spec, then get practice prompting/reviewing/correcting AI-generated code. 
+
+> [!WARNING]
+> If you have objections to using AI tools in this assignment, discuss with your instructor before starting the genAI part. Keep in mind that you can earn credit for the genAI part unit tests by manually writing those methods, and some of the report can be completed without using AI tools, but you will not earn full credit on the report (see the course learning outcomes in the syllabus).
 
 You and your partner should write all code on one of your machines, then send the final version (after submission) to the other person via email or Teams for future reference. If you split the work across more than one session, consider sending intermediate versions of the code too. 
 
@@ -26,13 +29,36 @@ Your overall grade for this assignment comes from these parts:
 3. (30% of grade) *GenAI Part* written report
 4. (10% of grade) *Commenting & Conventions*
 
+> [!TIP] 
+> Notice that only 10% of your grade for this assignment comes from the functionality added during the GenAI Part. We care much more about the code ***you*** write and your reflection process on the GenAI Part. 
+
 ### 3) Written Report Details
-Complete the report template in [VaporSalesReport.docx](./VaporSalesReport.docx). 
+Complete the report template in [VaporSalesReport.md](./VaporSalesReport.md). 
 To earn full credit, answer every question with serious, thoughtful responses, using complete sentences (except in pseudocode and/or diagrams). 
+
+> [!TIP] 
+> What do we mean by "serious, thoughtful responses"? Instead of simply saying, "The genAI tool worked about as well as we expected," you should go into detail about particular details you observed in the generated code, including anything unusual/new compared to what we have seen in class. 
 
 ### 4) Commenting & Conventions Details
 To earn full credit for *Commenting & Conventions*, follow the style guidelines in [the CSSE 220 Grading Guide](../../Docs/grading_guide.md). In particular, make sure you add Javadoc *class-level* comments at the top of each class: `SalesManagerMain`, `Game`, and `Bundle`. 
 For this assignment, you do NOT need Javadocs for every method. 
+
+For reference, here is the grading guide's example of a class comment that earns full credit:
+```java
+/**
+*	Class: GoodExample
+*	@author	John Doe
+*	Purpose: This class demonstrates the proper coding style and 
+*		     contains a method to double any integer value
+*/
+public class GoodExample {
+
+  public int doubleThatValue(int incomingVariable) {
+    return incomingVariable * 2;
+  }
+}
+```
+See the Grading Guide for more examples, including what *not* to do.
 
 ## To do:
 1. Import this project (HWVaporSalesManager) from your local copy of the CSSE220 repo into your IDE.  
@@ -42,7 +68,7 @@ For this assignment, you do NOT need Javadocs for every method.
     - *Game.java*
     - *Bundle.java*
     - *SalesManagerMain.java*
-5. Upload one copy per team of the written report, [VaporSalesReport.docx](./VaporSalesReport.docx), to this assignment's drop box. 
+5. Upload one copy per team of the written report, [VaporSalesReport.md](./VaporSalesReport.md), to this assignment's drop box. 
 
 ## Notes
 ### The Manual Part (required to be done with no external resources such as GenAI, StackOverflow, etc.)
@@ -187,15 +213,20 @@ Unit tests for these methods have been provided.
 
 <img src="../../Docs/images/cite-ai.png" alt="icon indicating genAI use allowed with citation" width="160">
 
-For this part, you will use a GenAI chatbot tool of your choice. Start by completing Section 1 of the written report in [VaporSalesReport.docx](./VaporSalesReport.docx). 
+For this part, you will use a genAI tool of your choice. Start by completing Section 1 of the written report in [VaporSalesReport.md](./VaporSalesReport.md). 
 
-For each of the tasks below, you will prompt the GenAI tool to complete the task. Be sure to include all necessary context. If the GenAI-produced solution does not pass the unit tests, try to guide it with additional prompts. Refer to [the CSSE 220 GenAI Prompting Guide](../../Docs/prompting_guide.md) for tips. 
+For each of the tasks below, you will prompt the genAI tool to complete the task. All of these tasks are things you know how to write yourself (and hopefully you came up with a good plan for each as part of Section 1 of the report), which is on purpose: to practice evaluating AI-generated code, you should know what correct code should look like. 
 
-If you cannot get a working solution from the GenAI tool after additional prompting, either manually fix its implementation or restart with a different GenAI tool. 
+Be sure to include all necessary context. If the AI-generated solution does not pass the unit tests, try to guide it with additional prompts. Refer to [the CSSE 220 GenAI Prompting Guide](../../Docs/prompting_guide.md) for tips. 
 
-Review any and all GenAI-produced lines of code, and modify them as needed to meet the [documentation and style guidelines](../../Docs/grading_guide.md). 
+If you cannot get a working solution from the genAI tool after additional prompting, either manually fix its implementation or restart with a different genAI tool. 
 
-After your code passes all unit tests, return to [VaporSalesReport.docx](./VaporSalesReport.docx) and complete Section 2. 
+Review any and all genAI-produced lines of code, and modify them as needed to meet the [documentation and style guidelines](../../Docs/grading_guide.md). 
+If you find any mysterious code or think some 
+advanced Java features are being used, 
+consider rewriting them with simpler, equivalent code. 
+
+After your code passes all unit tests, return to [VaporSalesReport.md](./VaporSalesReport.md) and complete Section 2. 
 
 #### GenAI Part Tasks
 1. Implicitly create games if they appear in an `add-bundle` command but do not yet exist. The default price (if purchased individually) for a new game should be 49.95 USD, and the default rating should be "T". 
